@@ -37,6 +37,9 @@
     toastTimer: null,
     lastReason: '',
     lastQuip: -1,
+    heroTapIndex: 0,
+    lastWishReply: -1,
+    reasonReply: -1,
     tickId: null,
     timer: { running: false, baseMs: 0, startedAt: 0, lastMilestone: 0, lastHour: 0, lastPersistAt: 0 },
     timerWarn: false
@@ -163,6 +166,10 @@
     if (!Array.isArray(r.openers) || !r.openers.length || !Array.isArray(r.subjects) || !r.subjects.length ||
         !Array.isArray(r.actions) || !r.actions.length || !Array.isArray(r.endings) || !r.endings.length) return false;
     if (!Array.isArray(s.timer.quips) || !s.timer.quips.length) return false;
+    var o = c.oracle;
+    if (!o || !o.hero || !Array.isArray(o.hero.tapLines) || !o.hero.tapLines.length ||
+        !o.fortune || !o.wish || !Array.isArray(o.wish.saved) || !o.reason ||
+        !Array.isArray(o.reason.replies) || !o.timer) return false;
     if (!c.footer) return false;
     return true;
   }
@@ -200,6 +207,52 @@
     if (desc) desc.setAttribute('content', c.meta.description);
     var theme = document.querySelector('meta[name="theme-color"]');
     if (theme) theme.setAttribute('content', c.meta.themeColor);
+  }
+
+  /* ------------------------------------------------------------------------
+     ★ 0. 看板娘鲸鲸：共用一份模板，按 data-mood 换表情和台词
+     ------------------------------------------------------------------------ */
+  function mountWhales() {
+    var tpl = $('whaleTemplate');
+    if (!tpl || !tpl.content) return;
+    document.querySelectorAll('[data-whale]').forEach(function (slot) {
+      if (slot.getAttribute('data-whale-ready') === 'true') return;
+      slot.appendChild(tpl.content.cloneNode(true));
+      slot.setAttribute('data-whale-ready', 'true');
+    });
+  }
+
+  function setWhaleBuddy(slot, mood, sayId, text) {
+    if (!slot) return;
+    var next = /^[a-z]+$/.test(String(mood || '')) ? String(mood) : 'happy';
+    if (slot.getAttribute('data-mood') !== next) slot.setAttribute('data-mood', next);
+    if (sayId && typeof text === 'string') {
+      var say = $(sayId);
+      if (say && say.textContent !== text) say.textContent = text;
+    }
+  }
+
+  function initWhales() {
+    mountWhales();
+    var hero = $('heroWhale');
+    if (!hero) return;
+    hero.addEventListener('click', function () {
+      if (!state.content || !state.content.oracle) return;
+      var o = state.content.oracle.hero;
+      var lines = o.tapLines || [];
+      if (!lines.length) return;
+      var line = lines[state.heroTapIndex % lines.length];
+      state.heroTapIndex += 1;
+      setWhaleBuddy(hero, line.mood || 'happy', 'heroSay', line.text || '');
+      var bubble = $('heroSay');
+      if (bubble && !state.reducedMotion && bubble.animate) {
+        bubble.animate([
+          { transform: 'translateY(3px)', opacity: 0.4 },
+          { transform: 'translateY(-1px)', opacity: 1 },
+          { transform: 'translateY(0)', opacity: 1 }
+        ], { duration: 260, easing: 'ease-out' });
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -317,6 +370,35 @@
     else note = c.dailyNote;
     if (state.fortuneWarn && hasToday) note += ' ' + c.storageWarn;
     $('fortuneNote').textContent = note;
+    updateFortuneBuddy();
+  }
+
+  function updateFortuneBuddy() {
+    if (!state.content || !state.content.oracle) return;
+    var o = state.content.oracle.fortune;
+    var c = state.content.fortune;
+    var slot = document.querySelector('.whale-slot--fortune');
+    if (!slot || !o) return;
+    var mood = 'happy';
+    var say = o.idle;
+    if (state.drawing || state.againBusy) {
+      mood = 'alert';
+      say = o.drawing;
+    } else if (state.daily && state.fortuneWarn) {
+      mood = 'worried';
+      say = o.storage;
+    } else if (state.daily && state.extra) {
+      var extraTicket = c.tickets[state.extra.index];
+      var extraInfo = (extraTicket && c.tiers[extraTicket.tier]) || {};
+      mood = extraInfo.mood || 'happy';
+      say = fmt(o.extra, { tier: extraTicket ? extraTicket.tier : '' });
+    } else if (state.daily) {
+      var dailyTicket = c.tickets[state.daily.index];
+      var dailyInfo = (dailyTicket && c.tiers[dailyTicket.tier]) || {};
+      mood = dailyInfo.mood || 'happy';
+      say = dailyInfo.say || o.idle;
+    }
+    setWhaleBuddy(slot, mood, 'fortuneSay', say);
   }
 
   function renderFortune() {
@@ -508,6 +590,19 @@
     $('wishPool').setAttribute('aria-busy', busy ? 'true' : 'false');
   }
 
+  function updateWishBuddy(mood, text) {
+    if (!state.content || !state.content.oracle) return;
+    setWhaleBuddy(document.querySelector('.whale-slot--wish'), mood, 'wishSay', text);
+  }
+
+  /* 鲸鲸只听键盘正在写的那些话；renderWishUI 刷新计数时不会覆盖她刚说的话 */
+  function handleWishTyping() {
+    if (!state.content || state.animatingWish) return;
+    var o = state.content.oracle.wish;
+    var hasText = !!String($('wishInput').value || '').trim();
+    updateWishBuddy(hasText ? 'happy' : 'wink', hasText ? o.typing : o.idle);
+  }
+
   /* 动画部分：硬币下落 → 涟漪 + 星光 → 许愿文字从左滚过水面。出错不致命，外面照样落盘。 */
   async function playWishAnimation(text) {
     var fx = $('wishFx');
@@ -624,8 +719,10 @@
   async function throwWish(text) {
     if (!state.content || state.animatingWish) return;
     var c = state.content.wish;
+    var o = state.content.oracle.wish;
     state.animatingWish = true;
     setWishBusy(true);
+    updateWishBuddy('alert', o.busy);
     try {
       try {
         await playWishAnimation(text);
@@ -638,6 +735,20 @@
       renderWishUI();
       $('wishLive').textContent = saved ? fmt(c.savedLive, { wish: text }) : c.saveWarn;
       showToast(saved ? fmt(c.savedToast, { wish: text }) : c.saveWarn, !saved);
+      if (saved) {
+        var pickReply = null;
+        if (Array.isArray(o.saved) && o.saved.length) {
+          var replyIndex = Math.floor(Math.random() * o.saved.length);
+          if (o.saved.length > 1 && replyIndex === state.lastWishReply) {
+            replyIndex = (replyIndex + 1) % o.saved.length;
+          }
+          state.lastWishReply = replyIndex;
+          pickReply = o.saved[replyIndex];
+        }
+        updateWishBuddy(pickReply ? pickReply.mood : 'happy', pickReply ? pickReply.text : o.idle);
+      } else {
+        updateWishBuddy('worried', o.storage);
+      }
     } finally {
       state.animatingWish = false;
       resetRibbon();
@@ -664,11 +775,13 @@
     var max = Number(c.maxLength) || 40;
     if (!text) {
       showToast(c.emptyWarn, true);
+      updateWishBuddy('worried', state.content.oracle.wish.empty);
       nudgeInput();
       return;
     }
     if (len > max) {
       showToast(fmt(c.tooLongWarn, { max: max }), true);
+      updateWishBuddy('worried', state.content.oracle.wish.tooLong);
       nudgeInput();
       return;
     }
@@ -703,6 +816,7 @@
     renderWishUI();
     $('wishLive').textContent = c.clearDone;
     showToast(c.clearDone, false);
+    updateWishBuddy('wink', state.content.oracle.wish.cleared);
   }
 
   function initWish() {
@@ -711,7 +825,10 @@
     state.peekOpen = false;
     state.lastBlessing = -1;
     $('wishForm').addEventListener('submit', handleWishSubmit);
-    $('wishInput').addEventListener('input', updateWishCounter);
+    $('wishInput').addEventListener('input', function () {
+      updateWishCounter();
+      handleWishTyping();
+    });
     $('randomWishBtn').addEventListener('click', handleRandomWish);
     $('clearWishBtn').addEventListener('click', handleClearWish);
     $('peekBtn').addEventListener('click', function () {
@@ -721,6 +838,7 @@
     $('peekPanel').hidden = true;
     setWishBusy(false);
     renderWishUI();
+    updateWishBuddy('wink', state.content.oracle.wish.idle);
   }
 
   /* ------------------------------------------------------------------------
@@ -747,6 +865,16 @@
     out.classList.remove('is-new');
     void out.offsetWidth;
     out.classList.add('is-new');
+    var o = state.content.oracle && state.content.oracle.reason;
+    if (o && Array.isArray(o.replies) && o.replies.length) {
+      var replyIndex = Math.floor(Math.random() * o.replies.length);
+      if (o.replies.length > 1 && replyIndex === state.reasonReply) {
+        replyIndex = (replyIndex + 1) % o.replies.length;
+      }
+      state.reasonReply = replyIndex;
+      var reply = o.replies[replyIndex];
+      setWhaleBuddy(document.querySelector('.whale-slot--reason'), reply.mood || 'happy', 'reasonSay', reply.text || o.idle);
+    }
   }
 
   function initReason() {
@@ -762,6 +890,9 @@
     $('reasonIdle').hidden = false;
     $('reasonText').hidden = true;
     $('reasonBtn').addEventListener('click', generateReason);
+    if (state.content.oracle && state.content.oracle.reason) {
+      setWhaleBuddy(document.querySelector('.whale-slot--reason'), 'smile', 'reasonSay', state.content.oracle.reason.idle);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -850,6 +981,32 @@
     else if (ms > 0) note = c.pausedNote;
     else note = c.idleNote;
     $('timerNote').textContent = note;
+    updateTimerBuddy();
+  }
+
+  function updateTimerBuddy() {
+    if (!state.content || !state.content.oracle) return;
+    var o = state.content.oracle.timer;
+    var slot = $('timerWhale');
+    if (!slot || !o) return;
+    var quipBox = $('timerQuip');
+    var ms = elapsed();
+    var mood = 'sleepy';
+    var say = o.idle;
+    if (quipBox && !quipBox.hidden) {
+      mood = 'alert';
+      say = o.alert;
+    } else if (state.timerWarn) {
+      mood = 'worried';
+      say = o.storage;
+    } else if (state.timer.running) {
+      mood = 'cheer';
+      say = o.running;
+    } else if (ms > 0) {
+      mood = 'calm';
+      say = o.paused;
+    }
+    setWhaleBuddy(slot, mood, 'timerSay', say);
   }
 
   function hideQuip() {
@@ -868,6 +1025,7 @@
     $('quipTag').textContent = tag;
     $('quipText').textContent = c.quips[idx];
     box.hidden = false;
+    updateTimerBuddy();
   }
 
   function startTicker() {
@@ -953,6 +1111,10 @@
     hideQuip();
     saveTimer();
     updateTimerUI();
+    if (state.content && state.content.oracle) {
+      updateTimerBuddy();
+      setWhaleBuddy($('timerWhale'), 'wink', 'timerSay', state.content.oracle.timer.reset);
+    }
     showToast(state.content.slack.timer.resetDone, false);
   }
 
@@ -1082,6 +1244,7 @@
       }
       applyMeta(content);
       fillStatic(content);
+      initWhales();
       initFortune();
       initWish();
       initReason();
