@@ -2,7 +2,8 @@
 
 一个纯静态的玩梗小站：每日鱼签、赛博许愿池、摸鱼理由生成器、摸鱼计时器。
 
-- 线上地址（配置完成后）：<https://吉林大学.icu>（punycode：`xn--9pry2jk2bwuv.icu`）
+- 线上地址（2026-12-28 已上线，强制 HTTPS）：<https://xn--9pry2jk2bwuv.icu/>（中文域名 <https://吉林大学.icu>）
+- 代码仓库：<https://github.com/Pandorablindbox/dafeiyu-divination>
 - 文案全部在 `content.json`，页面只负责读取和展示。
 - 没有后台、没有账号、没有统计脚本、没有第三方请求，也不收集任何数据。
 - 签文、愿望、摸鱼计时及清零确认都只存在当前浏览器的 `localStorage` 里，键名以 `dfy_` 开头；换设备、换浏览器或清浏览器数据后不会跟过去。
@@ -106,7 +107,7 @@ python -m http.server 8000      # 打开 http://localhost:8000
 
 ## 部署到 GitHub Pages + 自定义域名
 
-仓库：<https://github.com/Pandorablindbox>。下面的 `dafeiyu-divination` 是建议的仓库名，按实际仓库名替换即可。
+仓库：<https://github.com/Pandorablindbox/dafeiyu-divination>。站点已按下面的流程上线；这段留作以后重建或迁移时参考，日常只改文案不用重复操作。
 
 ### 1. 推到 GitHub
 
@@ -186,6 +187,7 @@ git config user.email "你的GitHub邮箱"
 
 - 本地 jsdom 逻辑测试 15 组全部通过，覆盖首次抽签、24 张签的展示、正签仅每日一次、刷新保持、跨天/跨时区、跨天不补抽、再摇一次只出彩蛋、许愿增删计数、随机祝福、空值/超长/存储异常提示、理由 10000 种组合覆盖无缺失、计时精度/暂停/持久化/整点与每 30 分钟提醒、损坏数据与文案加载失败降级等。
 - 真实 Edge（Chromium 159）桌面 1440×900、手机 390×844、窄屏 320×640：无控制台报错、无页面异常、无失败请求、无外部资源请求、无横向溢出、无按钮或文字被裁切；抽签、彩蛋签、许愿、偷看池底、生成理由、计时器开始/暂停、页脚均逐项点测并截图目检通过。
+- 2026-12-28 线上验收：正式域名 `https://xn--9pry2jk2bwuv.icu/` 已开启强制 HTTPS（GitHub Pages 状态 `built`、`https_enforced=true`，证书由 Let's Encrypt 签发，有效期至 2027-03-28，由 GitHub 自动续签）。用真实 Edge 159 直接走线上源复跑桌面 1440×900、手机 390×844 全部交互，以及窄屏 320×640 布局检查：全部通过，无报错、无失败请求、无外部资源、无横向溢出。
 
 ## 可选清理
 
