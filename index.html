@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大肥鱼的占卜屋</title>
+  <meta name="description" content="一条有点欠揍的鱼开的占卜屋：抽今日鱼签、往赛博许愿池扔硬币、再帮你编一个摸鱼理由。">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fff9f0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main" data-text="a11y.skip">跳到主要内容</a>
+
+  <!-- 背景小装饰：星星、小花，纯装饰，读屏器忽略 -->
+  <div class="bg-doodles" aria-hidden="true">
+    <svg class="doodle doodle--star-pink" viewBox="0 0 24 24"><path d="M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11 6.4-.9 10.1-4.6 11-11Z" fill="currentColor"/></svg>
+    <svg class="doodle doodle--flower-blue" viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="6" r="5"/><circle cx="25.5" cy="12.9" r="5"/><circle cx="21.9" cy="24" r="5"/><circle cx="10.1" cy="24" r="5"/><circle cx="6.5" cy="12.9" r="5"/></g><circle cx="16" cy="16" r="4" fill="#fff6c9"/></svg>
+    <svg class="doodle doodle--star-gold" viewBox="0 0 24 24"><path d="M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11 6.4-.9 10.1-4.6 11-11Z" fill="currentColor"/></svg>
+    <svg class="doodle doodle--flower-lilac" viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="6" r="5"/><circle cx="25.5" cy="12.9" r="5"/><circle cx="21.9" cy="24" r="5"/><circle cx="10.1" cy="24" r="5"/><circle cx="6.5" cy="12.9" r="5"/></g><circle cx="16" cy="16" r="4" fill="#fff6c9"/></svg>
+    <svg class="doodle doodle--star-mint" viewBox="0 0 24 24"><path d="M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11 6.4-.9 10.1-4.6 11-11Z" fill="currentColor"/></svg>
+    <svg class="doodle doodle--flower-pink" viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="6" r="5"/><circle cx="25.5" cy="12.9" r="5"/><circle cx="21.9" cy="24" r="5"/><circle cx="10.1" cy="24" r="5"/><circle cx="6.5" cy="12.9" r="5"/></g><circle cx="16" cy="16" r="4" fill="#fff6c9"/></svg>
+  </div>
+
+  <div class="page">
+    <header class="hero">
+      <div class="hero__copy">
+        <p class="hero__kicker">
+          <svg class="hero__kicker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11 6.4-.9 10.1-4.6 11-11Z" fill="currentColor"/></svg>
+          <span data-text="hero.kicker"></span>
+        </p>
+        <h1 class="hero__title" data-text="hero.title"></h1>
+        <p class="hero__subtitle" data-text="hero.subtitle"></p>
+        <ul class="hero__chips" id="heroChips" data-attr-aria-label="hero.chipsAria"></ul>
+        <a class="hero__scroll" href="#fortune">
+          <span data-text="hero.scrollHint"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="hero__art">
+        <span class="sticker" data-text="hero.sticker"></span>
+        <div class="fish-stage">
+          <!-- 原创大肥鱼：inline SVG，会晃、会摆尾、会吐泡泡 -->
+          <svg class="fish" viewBox="0 0 360 300" role="img" aria-labelledby="fishTitle fishDesc">
+            <title id="fishTitle" data-text="hero.fishTitle"></title>
+            <desc id="fishDesc" data-text="hero.fishAlt"></desc>
+            <defs>
+              <linearGradient id="dfyFishBody" x1="0" y1="0" x2="0.9" y2="1">
+                <stop offset="0" stop-color="#d6ebfc"/>
+                <stop offset=".5" stop-color="#c5d3f6"/>
+                <stop offset="1" stop-color="#e2c9f2"/>
+              </linearGradient>
+              <linearGradient id="dfyFishTail" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fcd3df"/>
+                <stop offset="1" stop-color="#e7c2f3"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="192" cy="274" rx="106" ry="11" fill="#b8b0dc" opacity=".38"/>
+            <g class="fish__tail">
+              <path d="M102 152 C74 120 46 96 16 86 C38 118 44 136 60 152 C44 168 38 186 16 218 C46 208 74 184 102 152 Z" fill="url(#dfyFishTail)" stroke="#4f4568" stroke-width="6" stroke-linejoin="round"/>
+            </g>
+            <path class="fish__fin-top" d="M148 86 C156 38 198 18 238 44 C250 52 258 68 260 86 Z" fill="#f9c3d4" stroke="#4f4568" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M84 158 C84 102 132 66 196 66 C262 66 312 104 312 158 C312 212 258 248 190 248 C122 248 84 212 84 158 Z" fill="url(#dfyFishBody)" stroke="#4f4568" stroke-width="6"/>
+            <ellipse cx="196" cy="210" rx="84" ry="28" fill="#fff4e6" opacity=".92"/>
+            <path d="M126 122 C140 96 168 84 196 82" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+            <g class="fish__fin-side">
+              <path d="M166 178 C180 160 214 156 232 172 C226 198 194 208 172 198 Z" fill="#f9c3d4" stroke="#4f4568" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M184 180 C196 175 208 174 220 176" fill="none" stroke="#4f4568" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+            </g>
+            <ellipse cx="212" cy="184" rx="15" ry="8" fill="#f7a1b9" opacity=".7"/>
+            <ellipse cx="294" cy="178" rx="9" ry="6" fill="#f7a1b9" opacity=".65"/>
+            <g class="fish__eyes">
+              <circle cx="234" cy="136" r="16" fill="#4f4568"/>
+              <circle cx="240" cy="129" r="5.6" fill="#ffffff"/>
+              <circle cx="228" cy="142" r="2.4" fill="#ffffff" opacity=".85"/>
+              <circle cx="284" cy="132" r="12" fill="#4f4568"/>
+              <circle cx="289" cy="126" r="4.2" fill="#ffffff"/>
+              <circle cx="279" cy="137" r="1.8" fill="#ffffff" opacity=".85"/>
+            </g>
+            <path d="M244 160 Q258 175 274 158" fill="none" stroke="#4f4568" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M170 118 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5 z" fill="#ffffff" opacity=".85"/>
+            <g fill="#ffffff" opacity=".55"><circle cx="154" cy="152" r="4"/><circle cx="140" cy="170" r="3"/></g>
+          </svg>
+          <span class="bubble bubble--1" aria-hidden="true" data-text="hero.bubbles.0"></span>
+          <span class="bubble bubble--2" aria-hidden="true" data-text="hero.bubbles.1"></span>
+          <span class="bubble bubble--3" aria-hidden="true" data-text="hero.bubbles.2"></span>
+          <svg class="fish-spark fish-spark--a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11 6.4-.9 10.1-4.6 11-11Z" fill="currentColor"/></svg>
+          <svg class="fish-spark fish-spark--b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11 6.4-.9 10.1-4.6 11-11Z" fill="currentColor"/></svg>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main">
+
+      <!-- ============ 1. 占卜屋 ============ -->
+      <section class="card card--fortune" id="fortune" aria-labelledby="fortune-title">
+        <span class="card__tape card__tape--pink" aria-hidden="true"></span>
+        <header class="card__head">
+          <p class="card__eyebrow" data-text="fortune.eyebrow"></p>
+          <h2 class="card__title" id="fortune-title" data-text="fortune.title"></h2>
+          <p class="card__sub" data-text="fortune.subtitle"></p>
+        </header>
+
+        <div class="fortune__stage">
+          <div class="fortune__side" aria-hidden="true">
+            <div class="deck">
+              <span class="deck__star deck__star--a">✦</span>
+              <span class="deck__star deck__star--b">✧</span>
+              <div class="deck__card deck__card--back3"></div>
+              <div class="deck__card deck__card--back2"></div>
+              <div class="deck__card deck__card--front">
+                <svg class="deck__fish" viewBox="0 0 100 80" aria-hidden="true" focusable="false">
+                  <path d="M24 42 C16 32 8 26 2 24 C8 34 8 50 2 60 C10 56 18 50 24 42 Z" fill="#f9c3d4" stroke="#4f4568" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M22 42 C24 24 42 18 56 20 C74 22 86 32 86 42 C86 54 72 62 54 62 C38 62 24 56 22 42 Z" fill="#c9d9f8" stroke="#4f4568" stroke-width="3"/>
+                  <circle cx="68" cy="38" r="4" fill="#4f4568"/><circle cx="69.4" cy="36.6" r="1.4" fill="#fff"/>
+                  <path d="M68 48 Q72 52 77 47" fill="none" stroke="#4f4568" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="58" cy="47" r="3.4" fill="#f7a1b9" opacity=".7"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="fortune__panel">
+            <div class="ticket-slot" id="ticketSlot" aria-live="polite" aria-atomic="true"></div>
+            <div class="extra-slot" id="extraSlot" aria-live="polite" aria-atomic="true"></div>
+
+            <div class="fortune__controls">
+              <button class="btn btn--primary" id="drawBtn" type="button">
+                <span class="btn__label" id="drawBtnLabel" data-text="fortune.drawButton"></span>
+                <span class="btn__spark" aria-hidden="true">✦</span>
+              </button>
+              <button class="btn btn--ghost" id="againBtn" type="button" hidden>
+                <span class="btn__label" id="againBtnLabel" data-text="fortune.againButton"></span>
+              </button>
+            </div>
+            <p class="mini-note" id="fortuneNote"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2. 赛博许愿池 ============ -->
+      <section class="card card--wish" id="wish" aria-labelledby="wish-title">
+        <span class="card__tape card__tape--blue" aria-hidden="true"></span>
+        <header class="card__head">
+          <p class="card__eyebrow" data-text="wish.eyebrow"></p>
+          <h2 class="card__title" id="wish-title" data-text="wish.title"></h2>
+          <p class="card__sub" data-text="wish.subtitle"></p>
+        </header>
+
+        <div class="wish__layout">
+          <div class="wish__scene">
+            <div class="pool" id="wishPool" role="img" data-attr-aria-label="wish.poolAlt">
+              <svg class="pool__art" viewBox="0 0 480 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="dfyPoolSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7f3ff"/><stop offset="1" stop-color="#fbeffb"/></linearGradient>
+                  <linearGradient id="dfyPoolWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6def8"/><stop offset="1" stop-color="#7dbfea"/></linearGradient>
+                </defs>
+                <rect width="480" height="232" fill="url(#dfyPoolSky)"/>
+                <rect y="102" width="480" height="130" fill="url(#dfyPoolWater)"/>
+                <g fill="#ffe9a8">
+                  <path d="M44 26 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z"/>
+                  <path d="M188 22 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fbd0e0"/>
+                  <circle cx="112" cy="30" r="2.2" fill="#fff"/><circle cx="270" cy="34" r="2.4" fill="#fff"/><circle cx="316" cy="20" r="1.8" fill="#ffe9a8"/>
+                  <path d="M352 52 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="#fff" opacity=".85"/>
+                </g>
+                <path d="M400 22 a17 17 0 1 0 16 28 a13.5 13.5 0 1 1 -16 -28z" fill="#fff2bd" stroke="#f0d37c" stroke-width="2"/>
+                <g fill="#ffffff" opacity=".85">
+                  <ellipse cx="86" cy="68" rx="26" ry="11"/><ellipse cx="106" cy="60" rx="18" ry="12"/><ellipse cx="68" cy="64" rx="14" ry="9"/>
+                </g>
+                <g class="pool__wave pool__wave--back"><path d="M-80 108 Q -60 98 -40 108 T 0 108 T 40 108 T 80 108 T 120 108 T 160 108 T 200 108 T 240 108 T 280 108 T 320 108 T 360 108 T 400 108 T 440 108 T 480 108 T 520 108 T 560 108 L560 126 L-80 126 Z" fill="#9fd0f1"/></g>
+                <g class="pool__wave pool__wave--front"><path d="M-80 104 Q -60 94 -40 104 T 0 104 T 40 104 T 80 104 T 120 104 T 160 104 T 200 104 T 240 104 T 280 104 T 320 104 T 360 104 T 400 104 T 440 104 T 480 104 T 520 104 T 560 104 L560 122 L-80 122 Z" fill="#c4e5f9" opacity=".95"/></g>
+                <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".55">
+                  <path d="M146 132 q 10 -5 20 0"/><path d="M232 122 q 8 -4 16 0"/><path d="M320 148 q 10 -5 20 0"/><path d="M398 126 q 8 -4 16 0"/><path d="M62 196 q 9 -4 18 0"/>
+                </g>
+                <g class="pool__pad pool__pad--1">
+                  <ellipse cx="92" cy="162" rx="30" ry="10" fill="#9fe0c8" stroke="#4f4568" stroke-width="2.4"/>
+                  <path d="M92 162 L118 158" stroke="#7dbfea" stroke-width="4" stroke-linecap="round"/>
+                  <g transform="translate(76 152)">
+                    <circle cx="0" cy="-5" r="4" fill="#f9b8cd"/><circle cx="4.8" cy="-1.6" r="4" fill="#f9b8cd"/><circle cx="3" cy="4" r="4" fill="#f9b8cd"/><circle cx="-3" cy="4" r="4" fill="#f9b8cd"/><circle cx="-4.8" cy="-1.6" r="4" fill="#f9b8cd"/><circle cx="0" cy="0" r="3" fill="#ffe08a"/>
+                  </g>
+                </g>
+                <g class="pool__pad pool__pad--2">
+                  <ellipse cx="374" cy="178" rx="24" ry="8" fill="#a5e3cd" stroke="#4f4568" stroke-width="2.2" opacity=".9"/>
+                  <path d="M374 178 L394 175" stroke="#7dbfea" stroke-width="3.4" stroke-linecap="round"/>
+                  <ellipse cx="408" cy="160" rx="13" ry="4.5" fill="#a5e3cd" opacity=".8"/>
+                </g>
+                <g fill="none" stroke="#ffffff" stroke-width="2" opacity=".8">
+                  <circle cx="212" cy="186" r="6"/><circle cx="228" cy="170" r="3.6"/><circle cx="246" cy="194" r="2.4"/><circle cx="436" cy="206" r="4"/>
+                </g>
+              </svg>
+              <div class="pool__fx" id="wishFx" aria-hidden="true"></div>
+              <div class="pool__ribbon" id="wishRibbon" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="wish__panel">
+            <form class="wish__form" id="wishForm" novalidate>
+              <label class="field__label" for="wishInput" data-text="wish.inputLabel"></label>
+              <div class="field__row">
+                <input class="field__input" id="wishInput" name="wish" type="text" autocomplete="off" spellcheck="false" data-attr-placeholder="wish.placeholder" data-attr-maxlength="wish.maxLength">
+                <span class="field__count" id="wishCountChar" aria-hidden="true"></span>
+              </div>
+              <div class="wish__actions">
+                <button class="btn btn--primary" id="wishBtn" type="submit">
+                  <span class="btn__label" id="wishBtnLabel" data-text="wish.throwButton"></span>
+                </button>
+                <button class="btn btn--ghost" id="randomWishBtn" type="button" data-attr-title="wish.randomHint">
+                  <span class="btn__label" data-text="wish.randomButton"></span>
+                </button>
+              </div>
+            </form>
+
+            <div class="wish__count">
+              <p class="wish__count-main" id="wishCounter"></p>
+              <p class="wish__count-note" data-text="wish.countNote"></p>
+            </div>
+
+            <p class="privacy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg>
+              <span data-text="wish.privacyNote"></span>
+            </p>
+
+            <div class="wish__peek">
+              <div class="wish__peek-bar">
+                <button class="linkbtn" id="peekBtn" type="button" aria-expanded="false" aria-controls="peekPanel"><span data-text="wish.peekButton"></span></button>
+                <button class="linkbtn linkbtn--danger" id="clearWishBtn" type="button" hidden><span id="clearWishBtnLabel" data-text="wish.clearButton"></span></button>
+              </div>
+              <div class="peek" id="peekPanel" hidden>
+                <p class="peek__note" data-text="wish.peekNote"></p>
+                <p class="peek__empty" id="peekEmpty" data-text="wish.peekEmpty" hidden></p>
+                <ul class="peek__list" id="peekList"></ul>
+              </div>
+            </div>
+            <p class="sr-only" id="wishLive" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. 摸鱼生成器 ============ -->
+      <section class="card card--slack" id="slack" aria-labelledby="slack-title">
+        <span class="card__tape card__tape--mint" aria-hidden="true"></span>
+        <header class="card__head">
+          <p class="card__eyebrow" data-text="slack.eyebrow"></p>
+          <h2 class="card__title" id="slack-title" data-text="slack.title"></h2>
+          <p class="card__sub" data-text="slack.subtitle"></p>
+        </header>
+
+        <div class="slack__grid">
+          <!-- 理由生成器 -->
+          <div class="tool tool--reason">
+            <h3 class="tool__title" data-text="slack.reason.heading"></h3>
+            <div class="reason__bubble">
+              <p class="reason__idle" id="reasonIdle" data-text="slack.reason.idle"></p>
+              <p class="reason__text" id="reasonText" role="status" aria-live="polite" hidden></p>
+            </div>
+            <div class="reason__foot">
+              <button class="btn btn--primary" id="reasonBtn" type="button"><span class="btn__label" data-text="slack.reason.button"></span></button>
+            </div>
+            <p class="reason__count" id="reasonCount"></p>
+          </div>
+
+          <!-- 摸鱼计时器 -->
+          <div class="tool tool--timer">
+            <h3 class="tool__title" data-text="slack.timer.heading"></h3>
+            <div class="timer__screen">
+              <span class="timer__label" data-text="slack.timer.prefix"></span>
+              <span class="timer__value" id="timerValue" role="timer" aria-live="off">00:00</span>
+            </div>
+            <div class="reason__foot">
+              <button class="btn btn--primary" id="timerToggle" type="button"><span class="btn__label" id="timerToggleLabel" data-text="slack.timer.startButton"></span></button>
+              <button class="btn btn--ghost" id="timerReset" type="button"><span class="btn__label" data-text="slack.timer.resetButton"></span></button>
+            </div>
+            <p class="mini-note" id="timerNote"></p>
+            <div class="quip" id="timerQuip" role="status" aria-live="polite" hidden>
+              <svg class="quip__fish" viewBox="0 0 48 32" aria-hidden="true" focusable="false">
+                <path d="M13 16 C9 11 5 8 2 7 C5 12 5 20 2 25 C6 23 10 20 13 16 Z" fill="#f9c3d4" stroke="#4f4568" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M12 16 C13 8 21 6 28 8 C36 10 41 13 41 16 C41 21 35 25 27 25 C19 25 13 22 12 16 Z" fill="#c9d9f8" stroke="#4f4568" stroke-width="2.2"/>
+                <circle cx="32" cy="15" r="2.2" fill="#4f4568"/><circle cx="32.8" cy="14.2" r="0.8" fill="#fff"/>
+                <circle cx="27" cy="19" r="2" fill="#f7a1b9" opacity=".75"/>
+              </svg>
+              <div class="quip__body">
+                <span class="quip__tag" id="quipTag"></span>
+                <p class="quip__text" id="quipText"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__bubbles" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="site-footer__motto" data-text="footer.motto"></p>
+      <p class="site-footer__sub" data-text="footer.mottoSub"></p>
+      <p class="site-footer__disclaimer" data-text="footer.disclaimer"></p>
+      <p class="site-footer__copy" data-text="footer.copyright"></p>
+      <a class="site-footer__top" href="#top" data-text="footer.backToTop"></a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <div class="noscript">这个占卜屋需要启用 JavaScript 才能营业，请允许脚本运行后再刷新。</div>
+  </noscript>
+</body>
+</html>
