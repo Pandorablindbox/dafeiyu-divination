@@ -6,57 +6,67 @@
   <title>大肥鱼的占卜屋</title>
   <meta name="description" content="一条有点欠揍的鱼开的占卜屋：抽今日鱼签、往赛博许愿池扔硬币、再帮你编一个摸鱼理由。">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#fff9f0">
+  <meta name="theme-color" content="#081633">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
   <script src="script.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main" data-text="a11y.skip">跳到主要内容</a>
 
-  <!-- 背景小装饰：星星、小花，纯装饰，读屏器忽略 -->
-  <div class="bg-doodles" aria-hidden="true">
-    <svg class="doodle doodle--star-pink" viewBox="0 0 24 24"><path d="M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11 6.4-.9 10.1-4.6 11-11Z" fill="currentColor"/></svg>
-    <svg class="doodle doodle--flower-blue" viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="6" r="5"/><circle cx="25.5" cy="12.9" r="5"/><circle cx="21.9" cy="24" r="5"/><circle cx="10.1" cy="24" r="5"/><circle cx="6.5" cy="12.9" r="5"/></g><circle cx="16" cy="16" r="4" fill="#fff6c9"/></svg>
-    <svg class="doodle doodle--star-gold" viewBox="0 0 24 24"><path d="M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11 6.4-.9 10.1-4.6 11-11Z" fill="currentColor"/></svg>
-    <svg class="doodle doodle--flower-lilac" viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="6" r="5"/><circle cx="25.5" cy="12.9" r="5"/><circle cx="21.9" cy="24" r="5"/><circle cx="10.1" cy="24" r="5"/><circle cx="6.5" cy="12.9" r="5"/></g><circle cx="16" cy="16" r="4" fill="#fff6c9"/></svg>
-    <svg class="doodle doodle--star-mint" viewBox="0 0 24 24"><path d="M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11 6.4-.9 10.1-4.6 11-11Z" fill="currentColor"/></svg>
-    <svg class="doodle doodle--flower-pink" viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="6" r="5"/><circle cx="25.5" cy="12.9" r="5"/><circle cx="21.9" cy="24" r="5"/><circle cx="10.1" cy="24" r="5"/><circle cx="6.5" cy="12.9" r="5"/></g><circle cx="16" cy="16" r="4" fill="#fff6c9"/></svg>
+  <!-- 整页夜空：星辰、月晕与小光点，纯装饰 -->
+  <div class="sky" aria-hidden="true">
+    <span class="sky__star sky__star--1"></span>
+    <span class="sky__star sky__star--2"></span>
+    <span class="sky__star sky__star--3"></span>
+    <span class="sky__star sky__star--4"></span>
+    <span class="sky__star sky__star--5"></span>
+    <span class="sky__star sky__star--6"></span>
+    <span class="sky__dot sky__dot--1"></span>
+    <span class="sky__dot sky__dot--2"></span>
+    <span class="sky__dot sky__dot--3"></span>
+    <span class="sky__dot sky__dot--4"></span>
+    <span class="sky__dot sky__dot--5"></span>
+    <span class="sky__moon"></span>
   </div>
 
   <div class="page">
+    <!-- ============ 门面 ============ -->
     <header class="hero">
       <div class="hero__copy">
         <p class="hero__kicker">
-          <svg class="hero__kicker-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11 6.4-.9 10.1-4.6 11-11Z" fill="currentColor"/></svg>
+          <span class="hero__kicker-star" aria-hidden="true">✦</span>
           <span data-text="hero.kicker"></span>
         </p>
-        <h1 class="hero__title" data-text="hero.title"></h1>
+        <h1 class="hero__title"><span data-text="hero.title"></span></h1>
         <p class="hero__subtitle" data-text="hero.subtitle"></p>
         <ul class="hero__chips" id="heroChips" data-attr-aria-label="hero.chipsAria"></ul>
         <a class="hero__scroll" href="#fortune">
           <span data-text="hero.scrollHint"></span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
 
       <div class="hero__art">
-        <div class="sidekick" id="heroBuddy">
+        <div class="hero-stage">
+          <span class="hero-stage__moon" aria-hidden="true"></span>
+          <span class="hero-stage__star hero-stage__star--1" aria-hidden="true">✦</span>
+          <span class="hero-stage__star hero-stage__star--2" aria-hidden="true">✧</span>
+          <span class="hero-stage__star hero-stage__star--3" aria-hidden="true">✧</span>
+          <span class="hero-stage__spark hero-stage__spark--1" aria-hidden="true"></span>
+          <span class="hero-stage__spark hero-stage__spark--2" aria-hidden="true"></span>
           <span class="sticker" data-text="hero.sticker"></span>
-          <div class="sidekick__bubble">
-            <span class="whale-tag" data-text="oracle.hero.tag"></span>
-            <p class="whale-say" id="heroSay" data-text="oracle.hero.greeting" aria-live="polite"></p>
-          </div>
-          <div class="sidekick__frame">
-            <!-- 原创看板娘鲸鲸：inline SVG（由模板按表情注入），会眨眼、摆尾、吐泡泡 -->
-            <button class="whale-slot whale-slot--hero" id="heroWhale" type="button" data-whale data-mood="happy" data-attr-aria-label="oracle.hero.tapAria">
-              <span class="whale-slot__hint" data-text="oracle.hero.tapHint"></span>
-            </button>
-            <span class="bubble bubble--1" aria-hidden="true"></span>
-            <span class="bubble bubble--2" aria-hidden="true"></span>
-            <span class="bubble bubble--3" aria-hidden="true"></span>
-            <svg class="fish-spark fish-spark--a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11 6.4-.9 10.1-4.6 11-11Z" fill="currentColor"/></svg>
-            <svg class="fish-spark fish-spark--b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11 6.4-.9 10.1-4.6 11-11Z" fill="currentColor"/></svg>
+
+          <button class="hero-mascot-btn" id="heroWhale" type="button" data-whale data-mood="happy" data-attr-aria-label="oracle.hero.tapAria">
+            <span class="hero-mascot__aura" aria-hidden="true"></span>
+            <img class="hero-mascot" src="assets/mascots/hero.webp" width="760" height="965" alt="" draggable="false">
+            <span class="hero-mascot__hint" data-text="oracle.hero.tapHint"></span>
+          </button>
+
+          <div class="speech-bubble speech-bubble--hero">
+            <span class="speech-tag" data-text="oracle.hero.tag"></span>
+            <p class="speech-text" id="heroSay" data-text="oracle.hero.greeting" aria-live="polite"></p>
           </div>
         </div>
       </div>
@@ -66,62 +76,62 @@
 
       <!-- ============ 1. 占卜屋 ============ -->
       <section class="card card--fortune" id="fortune" aria-labelledby="fortune-title">
-        <span class="card__tape card__tape--pink" aria-hidden="true"></span>
+        <span class="card__pin card__pin--left" aria-hidden="true"></span>
+        <span class="card__pin card__pin--right" aria-hidden="true"></span>
         <header class="card__head">
           <p class="card__eyebrow" data-text="fortune.eyebrow"></p>
-          <h2 class="card__title" id="fortune-title" data-text="fortune.title"></h2>
+          <div class="card__title-row">
+            <h2 class="card__title" id="fortune-title" data-text="fortune.title"></h2>
+            <svg class="card__title-swash" viewBox="0 0 210 18" aria-hidden="true" focusable="false"><path d="M4 10 C42 2 78 3 104 8 S170 15 206 6 M58 14 C86 9 130 15 154 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </div>
           <p class="card__sub" data-text="fortune.subtitle"></p>
         </header>
 
         <div class="fortune__stage">
-          <div class="fortune__side">
-            <div class="deck">
-              <span class="deck__star deck__star--a">✦</span>
-              <span class="deck__star deck__star--b">✧</span>
-              <div class="deck__card deck__card--back3"></div>
-              <div class="deck__card deck__card--back2"></div>
-              <div class="deck__card deck__card--front">
-                <svg class="deck__fish" viewBox="0 0 100 80" aria-hidden="true" focusable="false">
-                  <path d="M24 42 C16 32 8 26 2 24 C8 34 8 50 2 60 C10 56 18 50 24 42 Z" fill="#f9c3d4" stroke="#4f4568" stroke-width="3" stroke-linejoin="round"/>
-                  <path d="M22 42 C24 24 42 18 56 20 C74 22 86 32 86 42 C86 54 72 62 54 62 C38 62 24 56 22 42 Z" fill="#c9d9f8" stroke="#4f4568" stroke-width="3"/>
-                  <circle cx="68" cy="38" r="4" fill="#4f4568"/><circle cx="69.4" cy="36.6" r="1.4" fill="#fff"/>
-                  <path d="M68 48 Q72 52 77 47" fill="none" stroke="#4f4568" stroke-width="2.4" stroke-linecap="round"/>
-                  <circle cx="58" cy="47" r="3.4" fill="#f7a1b9" opacity=".7"/>
-                </svg>
-              </div>
+          <div class="fortune__mascot">
+            <div class="mascot-slot mascot-slot--fortune" data-whale data-mood="happy" role="img" data-attr-aria-label="oracle.fortune.alt">
+              <img src="assets/mascots/fortune.webp" width="680" height="736" alt="" loading="lazy" draggable="false">
             </div>
-
-            <div class="whale-slot whale-slot--dock whale-slot--fortune" data-whale data-mood="happy" role="img" data-attr-aria-label="oracle.fortune.alt"></div>
-            <div class="whale-dock-bubble whale-dock-bubble--fortune">
-              <span class="whale-tag" data-text="oracle.fortune.tag"></span>
-              <p class="whale-say" id="fortuneSay" data-text="oracle.fortune.idle"></p>
+            <div class="speech-bubble speech-bubble--card fortune__bubble">
+              <span class="speech-tag" data-text="oracle.fortune.tag"></span>
+              <p class="speech-text" id="fortuneSay" data-text="oracle.fortune.idle" aria-live="polite"></p>
             </div>
           </div>
 
           <div class="fortune__panel">
-            <div class="ticket-slot" id="ticketSlot" aria-live="polite" aria-atomic="true"></div>
-            <div class="extra-slot" id="extraSlot" aria-live="polite" aria-atomic="true"></div>
+            <div class="fortune__deck" id="ticketSlot" aria-live="polite" aria-atomic="true">
+              <div class="ticket-empty">
+                <span class="ticket-empty__star" aria-hidden="true">✦</span>
+                <p class="ticket-empty__title" data-text="fortune.idleTitle"></p>
+                <p class="ticket-empty__text" data-text="fortune.idleText"></p>
+              </div>
+            </div>
+            <div class="fortune__extra" id="extraSlot" aria-live="polite" aria-atomic="true"></div>
 
-            <div class="fortune__controls">
-              <button class="btn btn--primary" id="drawBtn" type="button">
-                <span class="btn__label" id="drawBtnLabel" data-text="fortune.drawButton"></span>
+            <div class="fortune__actions">
+              <button class="btn btn--primary btn--draw" id="drawBtn" type="button">
                 <span class="btn__spark" aria-hidden="true">✦</span>
+                <span class="btn__label" id="drawBtnLabel" data-text="fortune.drawButton"></span>
               </button>
               <button class="btn btn--ghost" id="againBtn" type="button" hidden>
                 <span class="btn__label" id="againBtnLabel" data-text="fortune.againButton"></span>
               </button>
+              <p class="fortune__note" id="fortuneNote" data-text="fortune.dailyNote"></p>
             </div>
-            <p class="mini-note" id="fortuneNote"></p>
           </div>
         </div>
       </section>
 
       <!-- ============ 2. 赛博许愿池 ============ -->
       <section class="card card--wish" id="wish" aria-labelledby="wish-title">
-        <span class="card__tape card__tape--blue" aria-hidden="true"></span>
+        <span class="card__pin card__pin--left" aria-hidden="true"></span>
+        <span class="card__pin card__pin--right" aria-hidden="true"></span>
         <header class="card__head">
           <p class="card__eyebrow" data-text="wish.eyebrow"></p>
-          <h2 class="card__title" id="wish-title" data-text="wish.title"></h2>
+          <div class="card__title-row">
+            <h2 class="card__title" id="wish-title" data-text="wish.title"></h2>
+            <svg class="card__title-swash" viewBox="0 0 210 18" aria-hidden="true" focusable="false"><path d="M4 10 C42 2 78 3 104 8 S170 15 206 6 M58 14 C86 9 130 15 154 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </div>
           <p class="card__sub" data-text="wish.subtitle"></p>
         </header>
 
@@ -130,44 +140,67 @@
             <div class="pool" id="wishPool" role="img" data-attr-aria-label="wish.poolAlt">
               <svg class="pool__art" viewBox="0 0 480 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
                 <defs>
-                  <linearGradient id="dfyPoolSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7f3ff"/><stop offset="1" stop-color="#fbeffb"/></linearGradient>
-                  <linearGradient id="dfyPoolWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6def8"/><stop offset="1" stop-color="#7dbfea"/></linearGradient>
+                  <linearGradient id="dfyPoolSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06122e"/><stop offset=".55" stop-color="#0d2b5d"/><stop offset="1" stop-color="#174a84"/></linearGradient>
+                  <linearGradient id="dfyPoolWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7cbc"/><stop offset=".45" stop-color="#1a5797"/><stop offset="1" stop-color="#0d3168"/></linearGradient>
+                  <radialGradient id="dfyPoolMoonGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe5a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe5a0" stop-opacity="0"/></radialGradient>
                 </defs>
                 <rect width="480" height="232" fill="url(#dfyPoolSky)"/>
-                <rect y="102" width="480" height="130" fill="url(#dfyPoolWater)"/>
-                <g fill="#ffe9a8">
+                <circle cx="396" cy="56" r="62" fill="url(#dfyPoolMoonGlow)"/>
+                <g fill="#fff6d8">
                   <path d="M44 26 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z"/>
-                  <path d="M188 22 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fbd0e0"/>
-                  <circle cx="112" cy="30" r="2.2" fill="#fff"/><circle cx="270" cy="34" r="2.4" fill="#fff"/><circle cx="316" cy="20" r="1.8" fill="#ffe9a8"/>
-                  <path d="M352 52 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="#fff" opacity=".85"/>
+                  <path d="M184 24 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#ffe0ea"/>
+                  <circle cx="112" cy="30" r="2.1"/><circle cx="270" cy="34" r="2.2"/><circle cx="316" cy="18" r="1.8" fill="#ffeab4"/>
+                  <path d="M348 74 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z" fill="#fff" opacity=".85"/>
+                  <circle cx="152" cy="54" r="1.4" opacity=".8"/><circle cx="228" cy="18" r="1.2" opacity=".8"/>
                 </g>
-                <path d="M400 22 a17 17 0 1 0 16 28 a13.5 13.5 0 1 1 -16 -28z" fill="#fff2bd" stroke="#f0d37c" stroke-width="2"/>
-                <g fill="#ffffff" opacity=".85">
-                  <ellipse cx="86" cy="68" rx="26" ry="11"/><ellipse cx="106" cy="60" rx="18" ry="12"/><ellipse cx="68" cy="64" rx="14" ry="9"/>
+                <path d="M399 26 a20 20 0 1 0 19 32 a15.5 15.5 0 1 1 -19 -32z" fill="#ffe9a6" stroke="#fff3c4" stroke-width="1.6"/>
+                <g fill="#a9c9fb" opacity=".28">
+                  <ellipse cx="88" cy="66" rx="30" ry="10"/><ellipse cx="112" cy="58" rx="20" ry="11"/><ellipse cx="68" cy="62" rx="16" ry="8"/>
                 </g>
-                <g class="pool__wave pool__wave--back"><path d="M-80 108 Q -60 98 -40 108 T 0 108 T 40 108 T 80 108 T 120 108 T 160 108 T 200 108 T 240 108 T 280 108 T 320 108 T 360 108 T 400 108 T 440 108 T 480 108 T 520 108 T 560 108 L560 126 L-80 126 Z" fill="#9fd0f1"/></g>
-                <g class="pool__wave pool__wave--front"><path d="M-80 104 Q -60 94 -40 104 T 0 104 T 40 104 T 80 104 T 120 104 T 160 104 T 200 104 T 240 104 T 280 104 T 320 104 T 360 104 T 400 104 T 440 104 T 480 104 T 520 104 T 560 104 L560 122 L-80 122 Z" fill="#c4e5f9" opacity=".95"/></g>
-                <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".55">
-                  <path d="M146 132 q 10 -5 20 0"/><path d="M232 122 q 8 -4 16 0"/><path d="M320 148 q 10 -5 20 0"/><path d="M398 126 q 8 -4 16 0"/><path d="M62 196 q 9 -4 18 0"/>
+                <g fill="#bfe5ff" opacity=".75">
+                  <path d="M140 38 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/>
+                  <circle cx="62" cy="94" r="1.8"/><circle cx="238" cy="72" r="1.6"/><circle cx="300" cy="88" r="1.9"/>
+                </g>
+                <rect y="102" width="480" height="130" fill="url(#dfyPoolWater)"/>
+                <!-- 月光在水面的碎银倒影 -->
+                <g fill="#ffe9a6" opacity=".55">
+                  <ellipse cx="400" cy="118" rx="22" ry="2.4"/><ellipse cx="394" cy="132" rx="30" ry="2.8" opacity=".8"/>
+                  <ellipse cx="402" cy="150" rx="18" ry="2.2" opacity=".7"/><ellipse cx="390" cy="170" rx="24" ry="2.6" opacity=".5"/>
+                  <ellipse cx="398" cy="194" rx="16" ry="2" opacity=".4"/>
+                </g>
+                <g class="pool__wave pool__wave--back"><path d="M-80 108 Q -60 98 -40 108 T 0 108 T 40 108 T 80 108 T 120 108 T 160 108 T 200 108 T 240 108 T 280 108 T 320 108 T 360 108 T 400 108 T 440 108 T 480 108 T 520 108 T 560 108 L560 128 L-80 128 Z" fill="#3f8bc9"/></g>
+                <g class="pool__wave pool__wave--front"><path d="M-80 104 Q -60 94 -40 104 T 0 104 T 40 104 T 80 104 T 120 104 T 160 104 T 200 104 T 240 104 T 280 104 T 320 104 T 360 104 T 400 104 T 440 104 T 480 104 T 520 104 T 560 104 L560 126 L-80 126 Z" fill="#65b3e2" opacity=".78"/></g>
+                <g fill="none" stroke="#d8f1ff" stroke-width="2.6" stroke-linecap="round" opacity=".48">
+                  <path d="M146 132 q 10 -5 20 0"/><path d="M232 122 q 8 -4 16 0"/><path d="M320 152 q 10 -5 20 0"/><path d="M70 186 q 9 -4 18 0"/><path d="M182 202 q 11 -5 22 0"/><path d="M278 184 q 9 -4 18 0"/>
                 </g>
                 <g class="pool__pad pool__pad--1">
-                  <ellipse cx="92" cy="162" rx="30" ry="10" fill="#9fe0c8" stroke="#4f4568" stroke-width="2.4"/>
-                  <path d="M92 162 L118 158" stroke="#7dbfea" stroke-width="4" stroke-linecap="round"/>
-                  <g transform="translate(76 152)">
-                    <circle cx="0" cy="-5" r="4" fill="#f9b8cd"/><circle cx="4.8" cy="-1.6" r="4" fill="#f9b8cd"/><circle cx="3" cy="4" r="4" fill="#f9b8cd"/><circle cx="-3" cy="4" r="4" fill="#f9b8cd"/><circle cx="-4.8" cy="-1.6" r="4" fill="#f9b8cd"/><circle cx="0" cy="0" r="3" fill="#ffe08a"/>
+                  <ellipse cx="92" cy="166" rx="34" ry="11" fill="#3d6fa8" stroke="#ffe0a3" stroke-width="2.4"/>
+                  <ellipse cx="92" cy="164" rx="28" ry="8" fill="#5e9bd4" opacity=".7"/>
+                  <g transform="translate(76 154)">
+                    <circle cx="0" cy="-5" r="4" fill="#ffe6f0"/><circle cx="4.8" cy="-1.6" r="4" fill="#ffe6f0"/><circle cx="3" cy="4" r="4" fill="#ffe6f0"/><circle cx="-3" cy="4" r="4" fill="#ffe6f0"/><circle cx="-4.8" cy="-1.6" r="4" fill="#ffe6f0"/><circle cx="0" cy="0" r="3" fill="#ffd36e"/>
                   </g>
                 </g>
                 <g class="pool__pad pool__pad--2">
-                  <ellipse cx="374" cy="178" rx="24" ry="8" fill="#a5e3cd" stroke="#4f4568" stroke-width="2.2" opacity=".9"/>
-                  <path d="M374 178 L394 175" stroke="#7dbfea" stroke-width="3.4" stroke-linecap="round"/>
-                  <ellipse cx="408" cy="160" rx="13" ry="4.5" fill="#a5e3cd" opacity=".8"/>
+                  <ellipse cx="374" cy="182" rx="27" ry="9" fill="#3d6fa8" stroke="#ffe0a3" stroke-width="2.2" opacity=".9"/>
+                  <ellipse cx="408" cy="164" rx="14" ry="4.5" fill="#3d6fa8" opacity=".8"/>
                 </g>
-                <g fill="none" stroke="#ffffff" stroke-width="2" opacity=".8">
-                  <circle cx="212" cy="186" r="6"/><circle cx="228" cy="170" r="3.6"/><circle cx="246" cy="194" r="2.4"/><circle cx="436" cy="206" r="4"/>
+                <g fill="none" stroke="#fff" stroke-width="2" opacity=".6">
+                  <circle cx="212" cy="186" r="6"/><circle cx="228" cy="170" r="3.6"/><circle cx="246" cy="196" r="2.4"/><circle cx="438" cy="208" r="4"/>
                 </g>
               </svg>
               <div class="pool__fx" id="wishFx" aria-hidden="true"></div>
               <div class="pool__ribbon" id="wishRibbon" aria-hidden="true"></div>
+              <span class="pool__edge" aria-hidden="true"></span>
+            </div>
+
+            <div class="mascot-companion mascot-companion--wish">
+              <div class="mascot-slot mascot-slot--wish" data-whale data-mood="wish" role="img" data-attr-aria-label="oracle.wish.alt">
+                <img src="assets/mascots/wish.webp" width="680" height="753" alt="" loading="lazy" draggable="false">
+              </div>
+              <div class="speech-bubble speech-bubble--night">
+                <span class="speech-tag" data-text="oracle.wish.tag"></span>
+                <p class="speech-text" id="wishSay" data-text="oracle.wish.idle" aria-live="polite"></p>
+              </div>
             </div>
           </div>
 
@@ -209,13 +242,6 @@
                 <ul class="peek__list" id="peekList"></ul>
               </div>
             </div>
-            <div class="whale-companion whale-companion--wish">
-              <div class="whale-slot whale-slot--dock whale-slot--wish" data-whale data-mood="wink" role="img" data-attr-aria-label="oracle.wish.alt"></div>
-              <div class="whale-dock-bubble">
-                <span class="whale-tag" data-text="oracle.wish.tag"></span>
-                <p class="whale-say" id="wishSay" data-text="oracle.wish.idle"></p>
-              </div>
-            </div>
             <p class="sr-only" id="wishLive" role="status" aria-live="polite"></p>
           </div>
         </div>
@@ -223,10 +249,14 @@
 
       <!-- ============ 3. 摸鱼生成器 ============ -->
       <section class="card card--slack" id="slack" aria-labelledby="slack-title">
-        <span class="card__tape card__tape--mint" aria-hidden="true"></span>
+        <span class="card__pin card__pin--left" aria-hidden="true"></span>
+        <span class="card__pin card__pin--right" aria-hidden="true"></span>
         <header class="card__head">
           <p class="card__eyebrow" data-text="slack.eyebrow"></p>
-          <h2 class="card__title" id="slack-title" data-text="slack.title"></h2>
+          <div class="card__title-row">
+            <h2 class="card__title" id="slack-title" data-text="slack.title"></h2>
+            <svg class="card__title-swash" viewBox="0 0 210 18" aria-hidden="true" focusable="false"><path d="M4 10 C42 2 78 3 104 8 S170 15 206 6 M58 14 C86 9 130 15 154 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </div>
           <p class="card__sub" data-text="slack.subtitle"></p>
         </header>
 
@@ -242,11 +272,14 @@
               <button class="btn btn--primary" id="reasonBtn" type="button"><span class="btn__label" data-text="slack.reason.button"></span></button>
             </div>
             <p class="reason__count" id="reasonCount"></p>
-            <div class="whale-companion whale-companion--reason">
-              <div class="whale-slot whale-slot--dock whale-slot--reason" data-whale data-mood="smile" role="img" data-attr-aria-label="oracle.reason.alt"></div>
-              <div class="whale-dock-bubble">
-                <span class="whale-tag" data-text="oracle.reason.tag"></span>
-                <p class="whale-say" id="reasonSay" data-text="oracle.reason.idle"></p>
+
+            <div class="mascot-companion mascot-companion--reason">
+              <div class="mascot-slot mascot-slot--reason" data-whale data-mood="wink" role="img" data-attr-aria-label="oracle.reason.alt">
+                <img src="assets/mascots/reason.webp" width="680" height="688" alt="" loading="lazy" draggable="false">
+              </div>
+              <div class="speech-bubble speech-bubble--card">
+                <span class="speech-tag" data-text="oracle.reason.tag"></span>
+                <p class="speech-text" id="reasonSay" data-text="oracle.reason.idle" aria-live="polite"></p>
               </div>
             </div>
           </div>
@@ -259,23 +292,27 @@
               <span class="timer__value" id="timerValue" role="timer" aria-live="off">00:00</span>
             </div>
             <div class="reason__foot">
-              <button class="btn btn--primary" id="timerToggle" type="button"><span class="btn__label" id="timerToggleLabel" data-text="slack.timer.startButton"></span></button>
+              <button class="btn btn--gold" id="timerToggle" type="button"><span class="btn__label" id="timerToggleLabel" data-text="slack.timer.startButton"></span></button>
               <button class="btn btn--ghost" id="timerReset" type="button"><span class="btn__label" data-text="slack.timer.resetButton"></span></button>
             </div>
             <p class="mini-note" id="timerNote"></p>
-            <div class="whale-companion whale-companion--timer">
-              <div class="whale-slot whale-slot--dock whale-slot--timer" id="timerWhale" data-whale data-mood="sleepy" role="img" data-attr-aria-label="oracle.timer.alt"></div>
-              <div class="whale-dock-bubble">
-                <span class="whale-tag"><span data-text="oracle.timer.tag"></span> · <span data-text="slack.timer.heading"></span></span>
-                <p class="whale-say" id="timerSay" data-text="oracle.timer.idle"></p>
+
+            <div class="mascot-companion mascot-companion--timer">
+              <div class="mascot-slot mascot-slot--timer" id="timerWhale" data-whale data-mood="sleepy" role="img" data-attr-aria-label="oracle.timer.alt">
+                <img src="assets/mascots/timer.webp" width="680" height="788" alt="" loading="lazy" draggable="false">
+              </div>
+              <div class="speech-bubble speech-bubble--night">
+                <span class="speech-tag"><span data-text="oracle.timer.tag"></span> · <span data-text="slack.timer.heading"></span></span>
+                <p class="speech-text" id="timerSay" data-text="oracle.timer.idle" aria-live="polite"></p>
               </div>
             </div>
+
             <div class="quip" id="timerQuip" role="status" aria-live="polite" hidden>
               <svg class="quip__fish" viewBox="0 0 48 32" aria-hidden="true" focusable="false">
-                <path d="M13 16 C9 11 5 8 2 7 C5 12 5 20 2 25 C6 23 10 20 13 16 Z" fill="#f9c3d4" stroke="#4f4568" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M12 16 C13 8 21 6 28 8 C36 10 41 13 41 16 C41 21 35 25 27 25 C19 25 13 22 12 16 Z" fill="#c9d9f8" stroke="#4f4568" stroke-width="2.2"/>
-                <circle cx="32" cy="15" r="2.2" fill="#4f4568"/><circle cx="32.8" cy="14.2" r="0.8" fill="#fff"/>
-                <circle cx="27" cy="19" r="2" fill="#f7a1b9" opacity=".75"/>
+                <path d="M13 16 C9 11 5 8 2 7 C5 12 5 20 2 25 C6 23 10 20 13 16 Z" fill="#f5cf80" stroke="#1a2a55" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M12 16 C13 8 21 6 28 8 C36 10 41 13 41 16 C41 21 35 25 27 25 C19 25 13 22 12 16 Z" fill="#8cc6ff" stroke="#1a2a55" stroke-width="2.2"/>
+                <circle cx="32" cy="15" r="2.2" fill="#1a2a55"/><circle cx="32.8" cy="14.2" r="0.8" fill="#fff"/>
+                <circle cx="27" cy="19" r="2" fill="#f5a8be" opacity=".75"/>
               </svg>
               <div class="quip__body">
                 <span class="quip__tag" id="quipTag"></span>
@@ -288,12 +325,14 @@
     </main>
 
     <footer class="site-footer">
-      <div class="site-footer__bubbles" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="site-footer__crest" aria-hidden="true"><span>✦</span></div>
       <p class="site-footer__motto" data-text="footer.motto"></p>
       <p class="site-footer__sub" data-text="footer.mottoSub"></p>
       <p class="site-footer__disclaimer" data-text="footer.disclaimer"></p>
-      <p class="site-footer__copy" data-text="footer.copyright"></p>
-      <a class="site-footer__top" href="#top" data-text="footer.backToTop"></a>
+      <div class="site-footer__bottom">
+        <p class="site-footer__copy" data-text="footer.copyright"></p>
+        <a class="site-footer__top" href="#top"><span data-text="footer.backToTop"></span><span aria-hidden="true"> ↑</span></a>
+      </div>
     </footer>
   </div>
 
@@ -301,317 +340,5 @@
   <noscript>
     <div class="noscript">这个占卜屋需要启用 JavaScript 才能营业，请允许脚本运行后再刷新。</div>
   </noscript>
-
-  <!-- 看板娘鲸鲸：全站共用同一份原创 SVG 渐变与模板；页面只加载一次 -->
-  <svg class="whale-defs" width="0" height="0" aria-hidden="true" focusable="false">
-<defs>
-    <linearGradient id="wHairBack" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#a6cfee"/>
-      <stop offset="0.5" stop-color="#7aa9df"/>
-      <stop offset="1" stop-color="#9ac6ec"/>
-    </linearGradient>
-    <linearGradient id="wHairFront" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#cbe9fb"/>
-      <stop offset="0.48" stop-color="#9cc9ee"/>
-      <stop offset="1" stop-color="#6e9dd8"/>
-    </linearGradient>
-    <linearGradient id="wDressGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#789dce"/>
-      <stop offset="0.55" stop-color="#5c7fb5"/>
-      <stop offset="1" stop-color="#4a6799"/>
-    </linearGradient>
-    <linearGradient id="wTailGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6f9bd5"/>
-      <stop offset="1" stop-color="#b9dbf3"/>
-    </linearGradient>
-    <linearGradient id="wIris" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#344a78"/>
-      <stop offset="0.55" stop-color="#4f78ad"/>
-      <stop offset="1" stop-color="#8fd0f2"/>
-    </linearGradient>
-  </defs>
-  </svg>
-  <template id="whaleTemplate">
-    <svg class="whale" viewBox="0 0 520 600" fill="none" aria-hidden="true" focusable="false">
-<g class="whale__figure">
-    <!-- 鲸尾：藏在裙子后面，只露出俏皮的一截 -->
-    <g class="whale__tail">
-      <path d="M 348 514 C 400 535 452 512 463 466" stroke="#443a5e" stroke-width="40" stroke-linecap="round" fill="none"/>
-      <path d="M 348 514 C 400 535 452 512 463 466" stroke="url(#wTailGrad)" stroke-width="29" stroke-linecap="round" fill="none"/>
-      <path d="M 459 466 C 450 438 470 407 506 393 C 514 424 501 452 477 471 Z" fill="url(#wTailGrad)" stroke="#443a5e" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M 463 468 C 493 456 527 470 550 494 C 520 513 486 505 462 478 Z" fill="url(#wTailGrad)" stroke="#443a5e" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M 479 444 C 488 430 501 418 518 409" stroke="#e3f3ff" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
-      <path d="M 492 481 C 507 480 522 486 534 495" stroke="#e3f3ff" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
-    </g>
-
-    <!-- 背面的长发 -->
-    <path class="whale__hair-back" d="M 260 68 C 170 66 108 128 104 224 C 101 286 88 340 66 402 C 48 450 40 500 62 526 C 80 548 118 544 138 514 C 154 531 189 521 194 486 L 205 386 L 315 386 L 326 486 C 331 521 366 531 382 514 C 402 544 440 548 458 526 C 480 500 472 450 454 402 C 432 340 419 286 416 224 C 412 128 350 66 260 68 Z" fill="url(#wHairBack)" stroke="#3f4a72" stroke-width="5.5" stroke-linejoin="round"/>
-    <g stroke="#d6edfc" stroke-linecap="round" fill="none" opacity="0.55">
-      <path d="M 125 282 C 120 340 98 410 84 466" stroke-width="5"/>
-      <path d="M 138 340 C 132 390 114 448 106 494" stroke-width="3.5"/>
-      <path d="M 395 282 C 400 340 422 410 436 466" stroke-width="5"/>
-      <path d="M 382 340 C 388 390 406 448 414 494" stroke-width="3.5"/>
-    </g>
-
-    <!-- 短袜和玛丽珍鞋 -->
-    <g class="whale__leg">
-      <path d="M 200 522 L 204 560 C 214 568 228 568 238 560 L 237 522 Z" fill="#fffaf3" stroke="#443a5e" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M 197 530 Q 220 537 241 530" stroke="#e8dccf" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M 190 560 Q 208 547 239 558 L 242 578 Q 242 591 228 592 L 191 592 Q 178 590 180 576 Q 182 566 190 560 Z" fill="#4f6a9d" stroke="#443a5e" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M 195 568 Q 214 561 235 566" stroke="#fff6e9" stroke-width="4" stroke-linecap="round" fill="none"/>
-      <ellipse cx="229" cy="570" rx="4.5" ry="3.5" fill="#ffe19a" stroke="#443a5e" stroke-width="2"/>
-      <path d="M 186 585 Q 192 590 199 589" stroke="#9bb8dd" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.85"/>
-    </g>
-    <g class="whale__leg whale__leg--mirror" transform="matrix(-1 0 0 1 520 0)">
-      <path d="M 200 522 L 204 560 C 214 568 228 568 238 560 L 237 522 Z" fill="#fffaf3" stroke="#443a5e" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M 197 530 Q 220 537 241 530" stroke="#e8dccf" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M 190 560 Q 208 547 239 558 L 242 578 Q 242 591 228 592 L 191 592 Q 178 590 180 576 Q 182 566 190 560 Z" fill="#4f6a9d" stroke="#443a5e" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M 195 568 Q 214 561 235 566" stroke="#fff6e9" stroke-width="4" stroke-linecap="round" fill="none"/>
-      <ellipse cx="229" cy="570" rx="4.5" ry="3.5" fill="#ffe19a" stroke="#443a5e" stroke-width="2"/>
-      <path d="M 186 585 Q 192 590 199 589" stroke="#9bb8dd" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.85"/>
-    </g>
-
-    <!-- 裙摆 -->
-    <path d="M 206 432 C 184 456 160 504 143 551 C 182 572 338 572 377 551 C 360 504 336 456 314 432 Z" fill="url(#wDressGrad)" stroke="#443a5e" stroke-width="5.5" stroke-linejoin="round"/>
-    <path d="M 147 549 C 186 569 334 569 373 549" stroke="#fff8ee" stroke-width="8" stroke-linecap="round" fill="none"/>
-    <path d="M 148 556 C 186 575 334 575 372 556" stroke="#f7b7c9" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9"/>
-    <g stroke="#3c5789" stroke-width="4" stroke-linecap="round" opacity="0.55" fill="none">
-      <path d="M 205 450 C 190 480 174 518 166 548"/>
-      <path d="M 226 450 C 214 486 202 524 198 556"/>
-      <path d="M 260 450 L 260 560"/>
-      <path d="M 294 450 C 306 486 318 524 322 556"/>
-      <path d="M 315 450 C 330 480 346 518 354 548"/>
-    </g>
-
-    <!--  Bodice  -->
-    <path d="M 196 346 C 210 322 234 314 260 314 C 286 314 310 322 324 346 L 316 438 C 292 448 228 448 204 438 Z" fill="url(#wDressGrad)" stroke="#443a5e" stroke-width="5.5" stroke-linejoin="round"/>
-    <path d="M 240 352 C 246 368 274 368 280 352" stroke="#d3e5f8" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.55"/>
-
-    <!-- 围裙下摆 -->
-    <path d="M 222 443 L 298 443 C 306 478 318 516 330 549 C 294 566 226 566 190 549 C 202 516 214 478 222 443 Z" fill="#fffcf6" stroke="#443a5e" stroke-width="3.8" stroke-linejoin="round"/>
-    <g stroke="#eadbc9" stroke-width="3" stroke-linecap="round" fill="none">
-      <path d="M 238 449 C 232 480 223 514 215 548"/>
-      <path d="M 282 449 C 288 480 297 514 305 548"/>
-    </g>
-    <path d="M 197 548 C 226 562 294 562 323 548" stroke="#e8d5bf" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1.5 7.5" fill="none"/>
-
-    <!-- 围裙上的小鲸鱼刺绣 -->
-    <g class="whale__emblem" transform="translate(237 486)">
-      <path d="M 10 15 C 10 7 18 4 26 5 C 36 6 44 10 44 16 C 44 23 35 27 25 27 C 16 27 10 22 10 15 Z" fill="#a5ccec" stroke="#443a5e" stroke-width="3.2" stroke-linejoin="round"/>
-      <path d="M 10 15 C 6 11 3 9 0 8 C 2 12 2 19 0 23 C 4 21 7 19 10 17 Z" fill="#f7b7c9" stroke="#443a5e" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="33" cy="13" r="2.3" fill="#443a5e"/>
-      <circle cx="33.8" cy="12.2" r="0.8" fill="#ffffff"/>
-      <circle cx="26" cy="19" r="2.6" fill="#f7a1b9" opacity="0.75"/>
-      <path d="M 34 20 Q 38 23 42 19" stroke="#443a5e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-      <circle cx="20" cy="8" r="2.6" fill="#ffffff" stroke="#443a5e" stroke-width="1.5"/>
-      <circle cx="14" cy="2" r="1.8" fill="#ffffff" stroke="#443a5e" stroke-width="1.3"/>
-    </g>
-
-    <!-- 围裙胸前 -->
-    <path d="M 222 352 Q 260 338 298 352 L 305 436 Q 260 449 215 436 Z" fill="#fffcf6" stroke="#443a5e" stroke-width="3.8" stroke-linejoin="round"/>
-    <path d="M 230 360 Q 260 350 290 360" stroke="#f0dfcb" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="1.5 7"/>
-    <path d="M 214 431 Q 260 445 306 431" stroke="#fffcf6" stroke-width="8" stroke-linecap="round" fill="none"/>
-
-    <!-- 腰带 -->
-    <rect x="205" y="425" width="110" height="19" rx="9.5" fill="#fffaf4" stroke="#443a5e" stroke-width="4"/>
-
-    <!-- 脖子 -->
-    <path d="M 245 300 L 245 334 Q 260 348 275 334 L 275 300 Z" fill="#ffe8dc" stroke="#443a5e" stroke-width="4.5" stroke-linejoin="round"/>
-
-    <!-- 右臂：挥手（负责营业的鱼鳍） -->
-    <g class="whale__wave-arm">
-      <ellipse cx="338" cy="356" rx="31" ry="27" transform="rotate(26 338 356)" fill="#6f93c8" stroke="#443a5e" stroke-width="5"/>
-      <path d="M 345 370 Q 382 386 390 412 Q 406 379 432 346" stroke="#443a5e" stroke-width="43" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <path d="M 345 370 Q 382 386 390 412 Q 406 379 432 346" stroke="#6f93c8" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <ellipse cx="436" cy="350" rx="19" ry="11" transform="rotate(-50 436 350)" fill="#fffaf3" stroke="#443a5e" stroke-width="3.8"/>
-      <g fill="#ffe8dc" stroke="#443a5e" stroke-width="4">
-        <ellipse cx="444" cy="303" rx="5.6" ry="12" transform="rotate(-19 444 303)"/>
-        <ellipse cx="455" cy="295" rx="5.8" ry="13" transform="rotate(-4 455 295)"/>
-        <ellipse cx="467" cy="297" rx="5.8" ry="13" transform="rotate(12 467 297)"/>
-        <ellipse cx="477" cy="307" rx="5.4" ry="11" transform="rotate(30 477 307)"/>
-        <ellipse cx="434" cy="318" rx="6" ry="12" transform="rotate(-49 434 318)"/>
-        <ellipse cx="455" cy="324" rx="20" ry="22" transform="rotate(20 455 324)"/>
-      </g>
-      <path d="M 444 323 Q 456 329 467 320" stroke="#f1c2b2" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
-    </g>
-
-    <!-- 左臂：自然垂下 -->
-    <g class="whale__arm">
-      <ellipse cx="184" cy="356" rx="31" ry="27" transform="rotate(-26 184 356)" fill="#6f93c8" stroke="#443a5e" stroke-width="5"/>
-      <path d="M 186 372 Q 164 403 157 448" stroke="#443a5e" stroke-width="40" stroke-linecap="round" fill="none"/>
-      <path d="M 186 372 Q 164 403 157 448" stroke="#6f93c8" stroke-width="29" stroke-linecap="round" fill="none"/>
-      <ellipse cx="153" cy="452" rx="19" ry="11" transform="rotate(10 153 452)" fill="#fffaf3" stroke="#443a5e" stroke-width="3.8"/>
-      <ellipse cx="150" cy="469" rx="14" ry="16" transform="rotate(10 150 469)" fill="#ffe8dc" stroke="#443a5e" stroke-width="4"/>
-      <path d="M 143 474 Q 150 479 158 474" stroke="#f1c2b2" stroke-width="2.8" stroke-linecap="round" fill="none" opacity="0.8"/>
-    </g>
-
-    <!-- 领口：白色花边领 + 蓝色小领结 -->
-    <path d="M 260 334 C 242 317 218 321 207 339 C 220 353 248 353 260 338 Z" fill="#fffcf6" stroke="#443a5e" stroke-width="4.2" stroke-linejoin="round"/>
-    <path d="M 260 334 C 278 317 302 321 313 339 C 300 353 272 353 260 338 Z" fill="#fffcf6" stroke="#443a5e" stroke-width="4.2" stroke-linejoin="round"/>
-    <g class="whale__neck-bow">
-      <path d="M 258 350 C 240 335 218 337 223 353 C 226 365 245 361 258 354 Z" fill="#7fb2e3" stroke="#443a5e" stroke-width="3.6" stroke-linejoin="round"/>
-      <path d="M 262 350 C 280 335 302 337 297 353 C 294 365 275 361 262 354 Z" fill="#7fb2e3" stroke="#443a5e" stroke-width="3.6" stroke-linejoin="round"/>
-      <path d="M 254 356 L 246 373 L 258 368 Z M 266 356 L 274 373 L 262 368 Z" fill="#6ca3d9" stroke="#443a5e" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="260" cy="352" r="8.5" fill="#ffe19a" stroke="#443a5e" stroke-width="3.4"/>
-      <circle cx="257.5" cy="349.5" r="2" fill="#ffffff" opacity="0.8"/>
-    </g>
-
-    <!-- 鲸鳍耳朵 -->
-    <g class="whale__fins">
-      <path d="M 162 224 C 132 212 102 220 78 244 C 106 244 128 256 143 276 C 137 258 143 239 162 224 Z" fill="#9fc8ec" stroke="#443a5e" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M 143 238 C 124 235 108 239 96 244" stroke="#d8efff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-      <g transform="matrix(-1 0 0 1 520 0)">
-        <path d="M 162 224 C 132 212 102 220 78 244 C 106 244 128 256 143 276 C 137 258 143 239 162 224 Z" fill="#9fc8ec" stroke="#443a5e" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M 143 238 C 124 235 108 239 96 244" stroke="#d8efff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-      </g>
-    </g>
-
-    <!-- 脸 -->
-    <ellipse cx="260" cy="222" rx="110" ry="100" fill="#ffe8dc" stroke="#443a5e" stroke-width="5.5"/>
-    <ellipse cx="190" cy="268" rx="21" ry="9.5" fill="#ff9cb6" opacity="0.45"/>
-    <ellipse cx="330" cy="268" rx="21" ry="9.5" fill="#ff9cb6" opacity="0.45"/>
-
-    <!-- 表情：睁眼 -->
-    <g class="whale__eyes whale__eyes--open">
-      <g class="whale__eye whale__eye--l">
-        <ellipse cx="219" cy="239" rx="23" ry="30" fill="url(#wIris)" stroke="#3f365c" stroke-width="4.5"/>
-        <ellipse cx="220" cy="242" rx="11" ry="17" fill="#34466f" opacity="0.9"/>
-        <ellipse cx="219" cy="256" rx="10" ry="5.5" fill="#b9efff" opacity="0.65"/>
-        <circle cx="210" cy="225" r="8" fill="#ffffff"/>
-        <circle cx="229" cy="248" r="3.6" fill="#ffffff" opacity="0.95"/>
-        <path d="M 218 232 l2.2 4.8 4.8 2.2 -4.8 2.2 -2.2 4.8 -2.2 -4.8 -4.8 -2.2 4.8 -2.2 z" fill="#ffffff" opacity="0.88"/>
-        <path d="M 195 232 Q 199 204 225 206 Q 243 211 244 231" stroke="#3f365c" stroke-width="6.5" fill="none" stroke-linecap="round"/>
-      </g>
-      <g class="whale__eye whale__eye--r" transform="translate(82 0)">
-        <ellipse cx="219" cy="239" rx="23" ry="30" fill="url(#wIris)" stroke="#3f365c" stroke-width="4.5"/>
-        <ellipse cx="220" cy="242" rx="11" ry="17" fill="#34466f" opacity="0.9"/>
-        <ellipse cx="219" cy="256" rx="10" ry="5.5" fill="#b9efff" opacity="0.65"/>
-        <circle cx="210" cy="225" r="8" fill="#ffffff"/>
-        <circle cx="229" cy="248" r="3.6" fill="#ffffff" opacity="0.95"/>
-        <path d="M 218 232 l2.2 4.8 4.8 2.2 -4.8 2.2 -2.2 4.8 -2.2 -4.8 -4.8 -2.2 4.8 -2.2 z" fill="#ffffff" opacity="0.88"/>
-        <path d="M 195 232 Q 199 204 225 206 Q 243 211 244 231" stroke="#3f365c" stroke-width="6.5" fill="none" stroke-linecap="round"/>
-      </g>
-    </g>
-
-    <!-- 表情：开心眯眼 -->
-    <g class="whale__eyes whale__eyes--closed" stroke="#3f365c" stroke-width="6.5" fill="none" stroke-linecap="round">
-      <path d="M 196 240 Q 219 214 242 240"/>
-      <path d="M 278 240 Q 301 214 324 240"/>
-    </g>
-
-    <!-- 表情：单眼眨眼 -->
-    <g class="whale__eyes whale__eyes--wink" stroke="#3f365c" stroke-width="6.5" fill="none" stroke-linecap="round">
-      <path d="M 279 240 Q 301 216 323 240"/>
-    </g>
-
-    <!-- 表情：星星眼 -->
-    <g class="whale__eyes whale__eyes--star">
-      <g>
-        <ellipse cx="219" cy="239" rx="23" ry="30" fill="#3e5b90" stroke="#3f365c" stroke-width="4.5"/>
-        <path d="M 219 218 L 224 233 L 239 239 L 224 245 L 219 260 L 214 245 L 199 239 L 214 233 Z" fill="#ffe27a" stroke="#443a5e" stroke-width="2.6" stroke-linejoin="round"/>
-        <circle cx="210" cy="222" r="3.2" fill="#ffffff"/>
-      </g>
-      <g transform="translate(82 0)">
-        <ellipse cx="219" cy="239" rx="23" ry="30" fill="#3e5b90" stroke="#3f365c" stroke-width="4.5"/>
-        <path d="M 219 218 L 224 233 L 239 239 L 224 245 L 219 260 L 214 245 L 199 239 L 214 233 Z" fill="#ffe27a" stroke="#443a5e" stroke-width="2.6" stroke-linejoin="round"/>
-        <circle cx="210" cy="222" r="3.2" fill="#ffffff"/>
-      </g>
-    </g>
-
-    <!-- 表情：困困眼 -->
-    <g class="whale__eyes whale__eyes--sleepy" stroke="#3f365c" stroke-width="6.5" fill="none" stroke-linecap="round">
-      <path d="M 197 238 Q 219 252 241 238"/>
-      <path d="M 279 238 Q 301 252 323 238"/>
-    </g>
-
-    <!-- 担心的眉毛 -->
-    <g class="whale__brows whale__brows--worried" stroke="#3f365c" stroke-width="4.5" fill="none" stroke-linecap="round">
-      <path d="M 195 205 Q 215 200 238 199"/>
-      <path d="M 282 199 Q 305 200 325 205"/>
-    </g>
-
-    <!-- 嘴 -->
-    <path class="whale__mouth whale__mouth--smile" d="M 246 283 Q 260 300 274 283" stroke="#443a5e" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <path class="whale__mouth whale__mouth--calm" d="M 250 287 Q 260 292 270 287" stroke="#443a5e" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-    <g class="whale__mouth whale__mouth--open">
-      <path d="M 245 281 Q 260 278 275 281 Q 274 301 260 301 Q 246 301 245 281 Z" fill="#aa4866" stroke="#443a5e" stroke-width="4.5" stroke-linejoin="round"/>
-      <ellipse cx="260" cy="295" rx="8.5" ry="4.2" fill="#f78ca6"/>
-    </g>
-    <path class="whale__mouth whale__mouth--wavy" d="M 246 288 Q 253 281 260 288 Q 267 295 274 288" stroke="#443a5e" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-    <ellipse class="whale__mouth whale__mouth--tiny" cx="260" cy="288" rx="5.2" ry="4.2" fill="#b4506f" stroke="#443a5e" stroke-width="3"/>
-
-    <!-- 刘海和头顶发 -->
-    <path class="whale__bangs" d="M 132 238 C 116 165 166 96 260 88 C 354 96 404 165 388 238 C 384 213 371 192 354 178 C 348 197 324 200 306 171 C 288 192 260 195 240 170 C 222 194 194 197 177 177 C 156 194 140 213 132 238 Z" fill="url(#wHairFront)" stroke="#3f4a72" stroke-width="5.5" stroke-linejoin="round"/>
-    <g stroke="#e2f2ff" stroke-linecap="round" fill="none" opacity="0.7">
-      <path d="M 176 148 Q 224 111 288 114" stroke-width="7"/>
-      <path d="M 197 135 Q 213 127 230 122" stroke-width="4"/>
-    </g>
-    <g stroke="#4d6fa8" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.45">
-      <path d="M 241 121 Q 238 146 240 168"/>
-      <path d="M 306 122 Q 311 146 307 169"/>
-      <path d="M 177 177 Q 171 165 169 151"/>
-      <path d="M 355 178 Q 362 165 365 151"/>
-    </g>
-
-    <!-- 两侧垂下的鬓发 -->
-    <g class="whale__side-lock">
-      <path d="M 151 190 C 116 222 108 284 119 346 C 127 395 114 440 133 478 C 151 512 190 504 194 468 C 198 426 171 390 174 342 C 177 296 190 258 202 218 C 183 208 166 198 151 190 Z" fill="url(#wHairFront)" stroke="#3f4a72" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M 137 262 C 128 313 135 365 132 410" stroke="#e2f2ff" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.6"/>
-    </g>
-    <g class="whale__side-lock whale__side-lock--r" transform="matrix(-1 0 0 1 520 0)">
-      <path d="M 151 190 C 116 222 108 284 119 346 C 127 395 114 440 133 478 C 151 512 190 504 194 468 C 198 426 171 390 174 342 C 177 296 190 258 202 218 C 183 208 166 198 151 190 Z" fill="url(#wHairFront)" stroke="#3f4a72" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M 137 262 C 128 313 135 365 132 410" stroke="#e2f2ff" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.6"/>
-    </g>
-
-    <!-- 呆毛 -->
-    <path class="whale__ahoge" d="M 276 94 C 282 70 300 46 327 44 C 346 43 354 61 339 71 C 326 79 309 69 313 55 C 300 66 288 78 282 96 Z" fill="#a9d4f2" stroke="#3f4a72" stroke-width="5" stroke-linejoin="round"/>
-
-    <!-- 白色蕾丝发箍 -->
-    <g class="whale__headband">
-      <path d="M 145 191 C 160 130 204 101 260 101 C 316 101 360 130 375 191" stroke="#443a5e" stroke-width="38" stroke-linecap="round" fill="none"/>
-      <path d="M 145 191 C 160 130 204 101 260 101 C 316 101 360 130 375 191" stroke="#fffbf5" stroke-width="29" stroke-linecap="round" fill="none"/>
-      <path d="M 150 166 C 170 114 210 86 260 86 C 310 86 350 114 370 166" stroke="#443a5e" stroke-width="15" stroke-linecap="round" stroke-dasharray="0.1 19" fill="none"/>
-      <path d="M 150 166 C 170 114 210 86 260 86 C 310 86 350 114 370 166" stroke="#fffbf5" stroke-width="10.5" stroke-linecap="round" stroke-dasharray="0.1 19" fill="none"/>
-      <path d="M 260 104 l4.5 10.5 10.5 4.5 -10.5 4.5 -4.5 10.5 -4.5 -10.5 -10.5 -4.5 10.5 -4.5 z" fill="#ffe19a" stroke="#443a5e" stroke-width="2.6" stroke-linejoin="round"/>
-    </g>
-
-    <!-- 发箍上的蓝色蝴蝶结 -->
-    <g class="whale__hair-bow">
-      <path d="M 360 149 C 339 121 309 122 313 149 C 316 171 343 168 360 153 Z" fill="#86b8e8" stroke="#443a5e" stroke-width="4.4" stroke-linejoin="round"/>
-      <path d="M 364 148 C 387 114 416 126 409 151 C 403 174 378 168 364 153 Z" fill="#86b8e8" stroke="#443a5e" stroke-width="4.4" stroke-linejoin="round"/>
-      <path d="M 337 143 Q 349 137 357 149" stroke="#cfe9fc" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.9"/>
-      <path d="M 371 147 Q 384 134 398 141" stroke="#cfe9fc" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.9"/>
-      <ellipse cx="362" cy="151" rx="11.5" ry="13.5" fill="#639bd6" stroke="#443a5e" stroke-width="4.2"/>
-      <circle cx="359" cy="147" r="2.4" fill="#ffffff" opacity="0.75"/>
-    </g>
-
-    <!-- 表情小特效 -->
-    <g class="whale__fx whale__fx--stars" stroke="#443a5e" stroke-width="2.6" stroke-linejoin="round">
-      <path d="M 107 112 l4.5 12.5 12.5 4.5 -12.5 4.5 -4.5 12.5 -4.5 -12.5 -12.5 -4.5 12.5 -4.5 z" fill="#ffe27a"/>
-      <path d="M 414 100 l3.5 9.5 9.5 3.5 -9.5 3.5 -3.5 9.5 -3.5 -9.5 -9.5 -3.5 9.5 -3.5 z" fill="#ffd2e0"/>
-      <path d="M 464 228 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" fill="#ffe27a"/>
-      <path d="M 90 272 l2.5 6.5 6.5 2.5 -6.5 2.5 -2.5 6.5 -2.5 -6.5 -6.5 -2.5 6.5 -2.5 z" fill="#bfe8dc"/>
-    </g>
-    <g class="whale__fx whale__fx--hearts" fill="#f893b2" stroke="#443a5e" stroke-width="2.8" stroke-linejoin="round">
-      <path d="M 0 10 C -16 -2 -12 -16 0 -8 C 12 -16 16 -2 0 10 Z" transform="translate(111 172) rotate(-15) scale(1.15)"/>
-      <path d="M 0 10 C -16 -2 -12 -16 0 -8 C 12 -16 16 -2 0 10 Z" transform="translate(414 190) rotate(15) scale(0.85)"/>
-    </g>
-    <g class="whale__fx whale__fx--sweat">
-      <path d="M 354 184 C 367 204 371 220 359 228 C 347 221 347 207 354 184 Z" fill="#a9dbf6" stroke="#4d7ca6" stroke-width="3.4" stroke-linejoin="round"/>
-      <path d="M 354 204 Q 352 211 355 217" stroke="#e8f8ff" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-    </g>
-    <g class="whale__fx whale__fx--zzz" stroke="#5b7fb5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path d="M 398 150 h23 l-23 23 h23"/>
-      <path d="M 426 116 h17 l-17 17 h17" stroke-width="5"/>
-    </g>
-    <g class="whale__fx whale__fx--alert" stroke="#e25d80" stroke-linecap="round" fill="none">
-      <path d="M 430 130 L 436 169" stroke-width="10"/>
-      <circle cx="438" cy="187" r="6.5" fill="#e25d80" stroke="none"/>
-      <path d="M 457 141 l13 -9" stroke-width="5"/>
-      <path d="M 462 162 l15 -1" stroke-width="5"/>
-    </g>
-  </g>
-    </svg>
-  </template>
 </body>
 </html>

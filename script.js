@@ -210,18 +210,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     ★ 0. 看板娘鲸鲸：共用一份模板，按 data-mood 换表情和台词
+     ★ 0. 看板娘鲸鲸：使用 assets/mascots/ 里的五张立绘，按 data-mood 换台词
      ------------------------------------------------------------------------ */
-  function mountWhales() {
-    var tpl = $('whaleTemplate');
-    if (!tpl || !tpl.content) return;
-    document.querySelectorAll('[data-whale]').forEach(function (slot) {
-      if (slot.getAttribute('data-whale-ready') === 'true') return;
-      slot.appendChild(tpl.content.cloneNode(true));
-      slot.setAttribute('data-whale-ready', 'true');
-    });
-  }
-
   function setWhaleBuddy(slot, mood, sayId, text) {
     if (!slot) return;
     var next = /^[a-z]+$/.test(String(mood || '')) ? String(mood) : 'happy';
@@ -233,7 +223,6 @@
   }
 
   function initWhales() {
-    mountWhales();
     var hero = $('heroWhale');
     if (!hero) return;
     hero.addEventListener('click', function () {
@@ -377,7 +366,7 @@
     if (!state.content || !state.content.oracle) return;
     var o = state.content.oracle.fortune;
     var c = state.content.fortune;
-    var slot = document.querySelector('.whale-slot--fortune');
+    var slot = document.querySelector('.mascot-slot--fortune');
     if (!slot || !o) return;
     var mood = 'happy';
     var say = o.idle;
@@ -592,7 +581,7 @@
 
   function updateWishBuddy(mood, text) {
     if (!state.content || !state.content.oracle) return;
-    setWhaleBuddy(document.querySelector('.whale-slot--wish'), mood, 'wishSay', text);
+    setWhaleBuddy(document.querySelector('.mascot-slot--wish'), mood, 'wishSay', text);
   }
 
   /* 鲸鲸只听键盘正在写的那些话；renderWishUI 刷新计数时不会覆盖她刚说的话 */
@@ -873,7 +862,7 @@
       }
       state.reasonReply = replyIndex;
       var reply = o.replies[replyIndex];
-      setWhaleBuddy(document.querySelector('.whale-slot--reason'), reply.mood || 'happy', 'reasonSay', reply.text || o.idle);
+      setWhaleBuddy(document.querySelector('.mascot-slot--reason'), reply.mood || 'happy', 'reasonSay', reply.text || o.idle);
     }
   }
 
@@ -891,7 +880,7 @@
     $('reasonText').hidden = true;
     $('reasonBtn').addEventListener('click', generateReason);
     if (state.content.oracle && state.content.oracle.reason) {
-      setWhaleBuddy(document.querySelector('.whale-slot--reason'), 'smile', 'reasonSay', state.content.oracle.reason.idle);
+      setWhaleBuddy(document.querySelector('.mascot-slot--reason'), 'smile', 'reasonSay', state.content.oracle.reason.idle);
     }
   }
 
